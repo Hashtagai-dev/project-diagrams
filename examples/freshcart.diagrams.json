@@ -1,0 +1,712 @@
+{
+  "pages": [
+    {
+      "type": "folders",
+      "name": "Global structure",
+      "title": "Global structure — FreshCart",
+      "subtitle": "4 structures in 4 places. In each tree, whatever is further right (after ├── / └──) is inside the folder above it.",
+      "columns": [
+        [
+          {
+            "title": "① PLATFORM — freshcart repository",
+            "note": "The code you will build (shop, courier app, API, worker)",
+            "tree": {
+              "name": "freshcart/",
+              "note": "one repository for everything",
+              "tag": "Monorepo",
+              "children": [
+                {
+                  "name": "README.md",
+                  "note": "what it is and how to run it"
+                },
+                {
+                  "name": "apps/",
+                  "children": [
+                    {
+                      "name": "shop/",
+                      "note": "website where customers order",
+                      "children": [
+                        {
+                          "name": "src/pages/",
+                          "note": "one folder per page"
+                        },
+                        {
+                          "name": "src/components/",
+                          "note": "shared pieces of the interface"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "courier/",
+                      "note": "mobile app for couriers",
+                      "warning": "phase 3"
+                    },
+                    {
+                      "name": "api/",
+                      "note": "one server, split into modules",
+                      "children": [
+                        {
+                          "name": "src/catalog/"
+                        },
+                        {
+                          "name": "src/orders/"
+                        },
+                        {
+                          "name": "src/payments/"
+                        },
+                        {
+                          "name": "src/delivery/"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "worker/",
+                      "note": "emails, receipts, route planning"
+                    }
+                  ]
+                },
+                {
+                  "name": "packages/",
+                  "children": [
+                    {
+                      "name": "shared/",
+                      "note": "types and validation used by every app"
+                    },
+                    {
+                      "name": "ui/",
+                      "note": "design system"
+                    }
+                  ]
+                },
+                {
+                  "name": "infra/",
+                  "note": "docker compose, deploy scripts"
+                },
+                {
+                  "name": "docs/",
+                  "note": "vision, decisions, diagrams",
+                  "children": [
+                    {
+                      "name": "project.diagrams.json",
+                      "note": "the content of these diagrams"
+                    },
+                    {
+                      "name": "project.drawio",
+                      "note": "generated from the file above"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "title": "② SERVER",
+            "note": "What runs in production",
+            "tree": {
+              "name": "/srv/freshcart/",
+              "tag": "Production",
+              "children": [
+                {
+                  "name": "compose.yml",
+                  "note": "the services that run"
+                },
+                {
+                  "name": ".env",
+                  "note": "secrets",
+                  "warning": "never in Git"
+                },
+                {
+                  "name": "backups/",
+                  "note": "nightly, copied to another server"
+                }
+              ]
+            }
+          },
+          {
+            "title": "③ FILE STORAGE",
+            "note": "Images and documents",
+            "tree": {
+              "name": "freshcart-files/",
+              "tag": "Bucket",
+              "children": [
+                {
+                  "name": "products/",
+                  "note": "product photos",
+                  "tag": "Public"
+                },
+                {
+                  "name": "receipts/",
+                  "note": "one PDF per order",
+                  "warning": "private"
+                }
+              ]
+            }
+          },
+          {
+            "title": "④ COURIER PHONE",
+            "note": "What the app keeps offline",
+            "tree": {
+              "name": "courier-app/",
+              "warning": "phase 3",
+              "children": [
+                {
+                  "name": "routes.db",
+                  "note": "today's deliveries"
+                },
+                {
+                  "name": "proofs/",
+                  "note": "photos waiting to be sent"
+                }
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "type": "organogram",
+      "name": "General organogram",
+      "title": "General organogram",
+      "subtitle": "Every part of the product and who it belongs to. Dashed = later.",
+      "root": {
+        "name": "FreshCart",
+        "children": [
+          {
+            "name": "Customer experience",
+            "children": [
+              {
+                "name": "Shop website",
+                "children": [
+                  {
+                    "name": "Catalog",
+                    "note": "search · filters"
+                  },
+                  {
+                    "name": "Cart",
+                    "note": "prices · stock"
+                  },
+                  {
+                    "name": "Checkout",
+                    "note": "address · payment"
+                  },
+                  {
+                    "name": "My orders",
+                    "note": "status · receipt"
+                  }
+                ]
+              },
+              {
+                "name": "Courier app",
+                "note": "phase 3",
+                "later": true
+              }
+            ]
+          },
+          {
+            "name": "API",
+            "children": [
+              {
+                "name": "Accounts",
+                "note": "sign in · roles"
+              },
+              {
+                "name": "Catalog",
+                "note": "products · stock"
+              },
+              {
+                "name": "Orders",
+                "note": "status · history"
+              },
+              {
+                "name": "Payments",
+                "note": "card · refunds"
+              },
+              {
+                "name": "Delivery",
+                "note": "zones · time slots"
+              },
+              {
+                "name": "Loyalty",
+                "note": "points",
+                "later": true
+              }
+            ]
+          },
+          {
+            "name": "Back office",
+            "children": [
+              {
+                "name": "Products",
+                "note": "prices · photos"
+              },
+              {
+                "name": "Order board",
+                "note": "pick · pack · ship"
+              },
+              {
+                "name": "Reports",
+                "note": "sales by day"
+              }
+            ]
+          },
+          {
+            "name": "Infrastructure",
+            "children": [
+              {
+                "name": "PostgreSQL",
+                "note": "data · job queue"
+              },
+              {
+                "name": "Worker",
+                "note": "emails · receipts"
+              },
+              {
+                "name": "File storage",
+                "note": "photos · PDFs"
+              },
+              {
+                "name": "Backups",
+                "note": "outside the server"
+              }
+            ]
+          }
+        ]
+      },
+      "flows": [
+        {
+          "title": "Flow 1 — A customer places an order",
+          "steps": [
+            {
+              "id": "cart",
+              "name": "Customer",
+              "note": "confirms the cart"
+            },
+            {
+              "id": "reserve",
+              "name": "API: Catalog",
+              "note": "reserves the stock for 15 min"
+            },
+            {
+              "id": "stock",
+              "name": "Enough stock?",
+              "decision": true
+            },
+            {
+              "id": "pay",
+              "name": "API: Payments",
+              "note": "charges the card"
+            },
+            {
+              "id": "paid",
+              "name": "Payment accepted?",
+              "decision": true
+            },
+            {
+              "id": "order",
+              "name": "API: Orders",
+              "note": "creates the order once"
+            },
+            {
+              "id": "mail",
+              "name": "Worker",
+              "note": "sends the receipt"
+            },
+            {
+              "id": "noStock",
+              "name": "Shop",
+              "note": "shows what is missing",
+              "column": 2,
+              "row": 1
+            },
+            {
+              "id": "release",
+              "name": "API: Catalog",
+              "note": "releases the stock",
+              "column": 4,
+              "row": 1
+            }
+          ],
+          "links": [
+            [
+              "cart",
+              "reserve"
+            ],
+            [
+              "reserve",
+              "stock"
+            ],
+            [
+              "stock",
+              "pay",
+              "yes"
+            ],
+            [
+              "stock",
+              "noStock",
+              "no"
+            ],
+            [
+              "pay",
+              "paid"
+            ],
+            [
+              "paid",
+              "order",
+              "yes"
+            ],
+            [
+              "paid",
+              "release",
+              "no"
+            ],
+            [
+              "order",
+              "mail"
+            ]
+          ]
+        },
+        {
+          "title": "Flow 2 — From the warehouse to the door",
+          "steps": [
+            {
+              "id": "board",
+              "name": "Order board",
+              "note": "new order appears"
+            },
+            {
+              "id": "pick",
+              "name": "Staff",
+              "note": "picks and packs"
+            },
+            {
+              "id": "route",
+              "name": "Worker",
+              "note": "plans the route"
+            },
+            {
+              "id": "drive",
+              "name": "Courier",
+              "note": "delivers"
+            },
+            {
+              "id": "proof",
+              "name": "Courier",
+              "note": "photo or signature"
+            },
+            {
+              "id": "done",
+              "name": "API: Orders",
+              "note": "marks as delivered"
+            }
+          ],
+          "links": [
+            [
+              "board",
+              "pick"
+            ],
+            [
+              "pick",
+              "route"
+            ],
+            [
+              "route",
+              "drive"
+            ],
+            [
+              "drive",
+              "proof"
+            ],
+            [
+              "proof",
+              "done"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "name": "Detailed plan and roadmap",
+      "title": "FreshCart — Detailed plan & roadmap",
+      "subtitle": "Dashed boxes = later. Each phase starts only when the previous one works.",
+      "sections": [
+        {
+          "title": "Shop website",
+          "intro": "Where customers find products, order and follow the delivery. Works well on a phone first.",
+          "boxes": [
+            {
+              "name": "Home"
+            },
+            {
+              "name": "Category"
+            },
+            {
+              "name": "Product"
+            },
+            {
+              "name": "Cart"
+            },
+            {
+              "name": "Checkout"
+            },
+            {
+              "name": "My orders"
+            },
+            {
+              "name": "Account"
+            },
+            {
+              "name": "Favourites",
+              "later": true
+            }
+          ],
+          "rows": [
+            [
+              "Home:",
+              "Offers of the week, categories and a search box that is always visible."
+            ],
+            [
+              "Product:",
+              "Photos, price per kilo, allergens and whether it can arrive today."
+            ],
+            [
+              "Checkout:",
+              "One page: address, time slot, payment. Guests can buy without an account."
+            ],
+            [
+              "My orders:",
+              "Live status, receipt and \"order again\"."
+            ]
+          ]
+        },
+        {
+          "title": "Back office",
+          "intro": "What the team uses during the day. Fast tables and few clicks.",
+          "boxes": [
+            {
+              "name": "Products"
+            },
+            {
+              "name": "Stock"
+            },
+            {
+              "name": "Order board"
+            },
+            {
+              "name": "Customers"
+            },
+            {
+              "name": "Refunds"
+            },
+            {
+              "name": "Reports"
+            }
+          ],
+          "rows": [
+            [
+              "Order board:",
+              "Columns: new, picking, packed, on the way, delivered."
+            ],
+            [
+              "Stock:",
+              "Every change has a reason and the name of who made it."
+            ],
+            [
+              "Refunds:",
+              "Full or per item. Above the limit, a manager approves."
+            ]
+          ]
+        },
+        {
+          "title": "Where does each thing live?",
+          "rows": [
+            [
+              "Shop",
+              "Shows and collects. Never calculates the final price."
+            ],
+            [
+              "API",
+              "Prices, stock, orders, permissions. The only one that writes to the database."
+            ],
+            [
+              "Worker",
+              "Everything that can wait a few seconds: emails, PDFs, routes."
+            ],
+            [
+              "PostgreSQL",
+              "The source of truth."
+            ]
+          ]
+        },
+        {
+          "title": "Technologies",
+          "boxes": [
+            {
+              "name": "Next.js",
+              "note": "shop"
+            },
+            {
+              "name": "Angular",
+              "note": "back office"
+            },
+            {
+              "name": "NestJS",
+              "note": "API · worker"
+            },
+            {
+              "name": "PostgreSQL",
+              "note": "data · queue"
+            },
+            {
+              "name": "Docker",
+              "note": "deploy"
+            },
+            {
+              "name": "React Native",
+              "note": "courier app",
+              "later": true
+            }
+          ]
+        },
+        {
+          "title": "Roadmap",
+          "steps": true,
+          "boxes": [
+            {
+              "name": "Phase 0",
+              "note": "accounts · design"
+            },
+            {
+              "name": "Phase 1",
+              "note": "catalog"
+            },
+            {
+              "name": "Phase 2",
+              "note": "orders · payment"
+            },
+            {
+              "name": "Phase 3",
+              "note": "courier app",
+              "later": true
+            },
+            {
+              "name": "Phase 4",
+              "note": "loyalty",
+              "later": true
+            }
+          ],
+          "rows": [
+            [
+              "Phase 0",
+              "Done when: the team has access to everything and one page is online."
+            ],
+            [
+              "Phase 1",
+              "Done when: 200 real products can be searched on a phone."
+            ],
+            [
+              "Phase 2",
+              "Done when: 20 real customers have ordered and paid."
+            ],
+            [
+              "Phase 3",
+              "Done when: couriers stop using paper."
+            ],
+            [
+              "Phase 4",
+              "Done when: 1 in 4 customers orders again within a month."
+            ]
+          ]
+        },
+        {
+          "title": "Risks",
+          "rows": [
+            [
+              "Stock is wrong",
+              "Reserve at checkout, count one shelf per day."
+            ],
+            [
+              "Payment fails halfway",
+              "The order is created by the payment confirmation, never by the browser."
+            ],
+            [
+              "Too many orders",
+              "Time slots have a limit."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "explanation",
+      "name": "Detailed explanation",
+      "title": "FreshCart — detailed explanation",
+      "subtitle": "For someone who has never seen the project: read from left to right.",
+      "columns": [
+        [
+          {
+            "title": "What is the heart of it?",
+            "text": "Fresh food from local farms, ordered before noon and delivered the same day."
+          },
+          {
+            "title": "Who uses it?",
+            "text": "• Customers: order from a phone.\n• Staff: prepare orders.\n• Couriers: deliver and confirm."
+          },
+          {
+            "title": "What is it not?",
+            "text": "Not a marketplace: one seller, one warehouse, one city at first."
+          }
+        ],
+        [
+          {
+            "title": "1. Overview of the architecture",
+            "boxes": [
+              {
+                "name": "Shop + back office",
+                "note": "what people see"
+              },
+              {
+                "name": "API",
+                "note": "the rules"
+              },
+              {
+                "name": "PostgreSQL",
+                "note": "the data"
+              }
+            ]
+          },
+          {
+            "title": "2. Background work",
+            "text": "The API writes a job in the same transaction as the order. The worker picks it up, so no email is lost if something restarts."
+          }
+        ],
+        [
+          {
+            "title": "Step by step: one order",
+            "text": "1. The customer confirms the cart.\n2. The stock is reserved for 15 minutes.\n3. The card is charged.\n4. The payment confirmation creates the order.\n5. The order shows up on the board.\n6. The receipt goes out by email."
+          },
+          {
+            "title": "If something fails",
+            "text": "• No stock: the shop says which item is missing.\n• Card refused: the stock is released and the cart stays."
+          }
+        ],
+        [
+          {
+            "title": "Main principle",
+            "text": "The customer only pays for what we can deliver today."
+          },
+          {
+            "title": "Security",
+            "text": "• Card data never touches our server.\n• Staff only see what their role needs.\n• Receipts are private files."
+          },
+          {
+            "title": "Still to decide",
+            "text": "• Minimum order value?\n• Deliver on Sundays?"
+          }
+        ]
+      ]
+    }
+  ]
+}

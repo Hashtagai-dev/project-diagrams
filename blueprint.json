@@ -1,0 +1,15 @@
+{
+  "name": "project-diagrams",
+  "version": "1.0.0",
+  "kind": "architecture",
+  "entry": "README.md",
+  "image": "assets/icon.png",
+  "description": "Project diagrams in draw.io, always with the same structure: folder trees, general organogram with flows, detailed plan and roadmap, and a plain-language explanation. The agent writes the content as JSON and a small script draws an aligned, editable .drawio file. With a complete example.",
+  "layers": [],
+  "stack": [
+    "draw.io",
+    "Node.js"
+  ],
+  "license": "MIT",
+  "origin": "Hashtag AI (original content)"
+}
